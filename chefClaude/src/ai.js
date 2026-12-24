@@ -38,11 +38,13 @@
 
 
 //const hf = new HfInference(process.env.HF_ACCESS_TOKEN)
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
+//fetch(`${API_URL}/api/recipe`, /* your existing options */);
 export async function getRecipeFromMistral(ingredientsArr) {
 
     console.log("calling Backend...")
-    const res = await fetch("http://localhost:5000/api/recipe", {
+    const res = await fetch(`${API_URL}/api/recipe`,"http://localhost:3001/api/recipe", {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
